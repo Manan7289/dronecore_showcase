@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-label="dronecore: autonomy for MAVLink multirotors">
+  <title>dronecore</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#13233a"/>
+    </linearGradient>
+    <linearGradient id="ridge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d3b2a"/>
+      <stop offset="1" stop-color="#0f1f17"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="320" fill="url(#sky)"/>
+  <path d="M0 250 L120 205 L230 228 L360 160 L470 214 L560 190 L700 236 L820 176 L930 220 L1060 168 L1180 214 L1280 196 L1280 320 L0 320 Z" fill="url(#ridge)"/>
+  <path d="M0 278 L160 246 L320 266 L520 236 L700 270 L900 240 L1100 262 L1280 244 L1280 320 L0 320 Z" fill="#0c1912"/>
+  <!-- planned (dashed) and flown trajectory -->
+  <path d="M760 250 C 820 120, 960 80, 1040 130 S 1180 210, 1210 120" fill="none" stroke="#ffb000" stroke-width="2.5" stroke-dasharray="8 7"/>
+  <path d="M760 252 C 822 124, 958 86, 1042 134 S 1176 206, 1206 124" fill="none" stroke="#58a6ff" stroke-width="3"/>
+  <circle cx="760" cy="252" r="7" fill="#1f6feb" stroke="#e6edf3" stroke-width="2"/>
+  <!-- quad -->
+  <g transform="translate(1040 132) rotate(-12)">
+    <line x1="-26" y1="0" x2="26" y2="0" stroke="#e6edf3" stroke-width="4"/>
+    <ellipse cx="-30" cy="-3" rx="16" ry="3" fill="#e6edf3" opacity=".8"/>
+    <ellipse cx="30" cy="-3" rx="16" ry="3" fill="#e6edf3" opacity=".8"/>
+    <rect x="-9" y="-6" width="18" height="10" rx="3" fill="#ff6a00"/>
+  </g>
+  <!-- lidar returns on a pillar -->
+  <rect x="1118" y="150" width="16" height="130" fill="#59626e"/>
+  <g fill="#ff2d55"><circle cx="1117" cy="168" r="2.5"/><circle cx="1116" cy="182" r="2.5"/><circle cx="1117" cy="196" r="2.5"/><circle cx="1116" cy="210" r="2.5"/><circle cx="1117" cy="224" r="2.5"/></g>
+  <text x="72" y="128" fill="#e6edf3" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="64" font-weight="700">dronecore</text>
+  <text x="74" y="176" fill="#9fb3c8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26">Autonomy SDK and mission engine for MAVLink multirotors</text>
+  <text x="74" y="212" fill="#6f8296" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="19">6-DOF validation simulator · failsafes with reasons · terrain, weather, GNSS integrity, lidar re-planning</text>
+</svg>
