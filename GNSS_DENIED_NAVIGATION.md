@@ -116,7 +116,7 @@ ArduCopter in Gazebo. Each attempt states its pass rule before it flies.
 | Second attempt: that bias corrected | the overconfidence is gone (truth inside 3σ 100 %, was 69 %). LAND commanded 0.03–0.14 s after it was needed. ArduCopter 1 km out and back: 1 of 2. PX4 and Gazebo: **missed** (no map fixes on parts of the route) |
 | Third attempt: a busy companion computer no longer mistaken for a camera failure | ArduCopter 1 km out and back with 2 s CPU stalls injected: **met 2 of 2**. Autopilot error at most 11.9 and 12.6 m; touchdowns 6.5 m and 0.01 m from take-off |
 
-PX4 and Gazebo are still open.
+A fourth attempt in December, on a route planned for navigability, missed on all three autopilots (below).
 
 ### Making the simulation harder (December)
 
@@ -150,11 +150,24 @@ judged once on seeds and maps never seen before, with the elevation error on. Ea
 
 Without the elevation error, the options also cost passes at high altitude (8/10 against 10/10 with them off).
 
-### Next: the SITL legs again (in progress)
+### The SITL legs again (December)
 
-The 1 km GNSS-denied leg is being flown again on ArduCopter, PX4 and Gazebo in SITL, with a route planned for
-navigability and a marker landing at the end. The
-pass rules were written before any code. No flight of this stage has been made yet.
+The 1 km GNSS-denied leg was flown again on ArduCopter, PX4 and Gazebo in SITL, on a route planned for navigability,
+with a marker landing at the end of a shorter leg. The pass rules were written before any code, and each trial was
+flown once.
+
+| Test (SITL) | Result | Verdict |
+|---|---|---|
+| 1 km leg, ArduCopter | on the first trial map fixes stopped about 400 m out; the reported uncertainty passed its margin and the companion requested a landing (0 of 2) | **missed** |
+| 1 km leg, PX4 | landing requested after 178 m on one trial; on the other no map fix came and the estimate diverged (0 of 2) | **missed** |
+| 200 m leg, Gazebo | GPS confirmed off in the autopilot's own reports; no map fix; the companion requested a landing | **missed** |
+| Marker landing after a GNSS-denied leg | 2 of 10 within 0.5 m (0.09 and 0.13 m); with the marker hidden, the landing fell back to the old rule as designed | **missed** |
+| Route planner | chose a route its prediction rated navigable; in flight the predicted fixes did not all come | met (the plan); the prediction failed |
+
+**Safety finding.** On the PX4 trial whose estimate diverged, the error kept growing after the landing request and
+the aircraft touched down hard, at 5.03 m/s. A landing request alone does not keep the descent safe once the
+estimate has failed. **Open issue.** In Gazebo the autopilot's position error and the companion's disagree by
+hundreds of metres; the cause is not yet known.
 
 ### Ready for hardware
 
@@ -182,6 +195,7 @@ seeds and maps not used in development. Misses were reported as misses, not tune
   before now miss. The filter-honesty stage improved them but met none of its main targets.
 - The onboard loop takes about 6.5–6.9 % of a laptop core with the faster image kernels (target 10 %). The 95th
   percentile is above 10 % in two of three runs. Without the kernels it takes about 22–27 %.
+- No 1 km GNSS-denied leg has yet been met on PX4 or in Gazebo, and the December attempt missed on ArduCopter too.
 - Cold start without GNSS (6/10) and long crossings over water in wind (9/10) are still missed.
 - Night and thermal performance has no target yet. Targets will be set from real data, not guessed.
 - Nothing here has flown.

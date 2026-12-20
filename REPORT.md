@@ -117,9 +117,15 @@ generation. All 11 pass.
   without the elevation error), both against a 10/10 target: **missed**. Worst map fix 33.0 m against 25 m:
   **missed**. 5.3 km with fixes: 2 of 3 under 15 m, **missed**. A second filter as a fix monitor raised 0 false
   alarms in 100 clean legs, but did not flag the case it was built for: **missed**. The options cost passes at high altitude when the elevation error is off (8/10 against 10/10).
-- **Now in progress:** the 1 km GNSS-denied legs flown again in SITL on ArduCopter, PX4 and Gazebo, with stage
-  timing, route choice over ground that matches, and marker landing. The pass rules are written; nothing is flown
-  yet.
+- **SITL legs flown again (December, SITL):** the 1 km GNSS-denied leg on a route planned for navigability
+  **missed** on all three: ArduCopter 0 of 2, PX4 0 of 2, Gazebo 0 of 1. In each, map fixes stopped partway along the
+  leg or never came, the reported uncertainty grew past its margin, and the companion requested a landing. Marker landing at the
+  end of a GNSS-denied leg: 2 of 10 within 0.5 m (0.09 and 0.13 m), **missed**.
+- **Safety finding (SITL):** on one PX4 trial the position estimate kept diverging after the landing request and the
+  aircraft touched down hard, at 5.03 m/s. A landing request alone does not keep the descent safe once the estimate
+  has failed. Recorded, not tuned away.
+- **Open issue (SITL):** in Gazebo, with GPS confirmed off, the autopilot's position error and the companion's
+  disagree by hundreds of metres. The cause is not yet known.
 - Details: [GNSS_DENIED_NAVIGATION.md](GNSS_DENIED_NAVIGATION.md).
 
 ### 4.4 What did not meet its target (yet)
@@ -135,7 +141,8 @@ These are published on purpose. They show where the hard problems are.
 | Time synchronisation with the autopilot within 5 ms | **missed** |
 | GNSS-denied: water / uniform ground and cold start without GNSS | **missed**: 0 of 10 each in the coverage campaign; with the new opt-in options, on fresh seeds and a harder simulation, water 9 of 10 and cold start 6 of 10, still missed |
 | GNSS-denied: 5.3 km with map fixes on fresh seeds; map fixes by day | **missed**: 2 of 3 under 15 m; worst map fix 43.8 m against 25 m. Judged again on new seeds and maps with the elevation error: 2 of 3 again, worst fix 33.0 m |
-| GNSS-denied 1 km legs on PX4 SITL and in Gazebo | **missed**: no map fixes on part of the PX4 route; the Gazebo session is still being checked |
+| GNSS-denied 1 km legs on ArduCopter, PX4 and Gazebo SITL (flown again in December) | **missed** on all three: map fixes stopped partway along the leg, or never came. One PX4 trial also landed hard (5.03 m/s) after its estimate diverged |
+| Marker landing at the end of a GNSS-denied leg (SITL) | **missed**: 2 of 10 within 0.5 m |
 | GNSS-denied in a harder simulation (realistic elevation-map error, flown aircraft) | **missed**: high altitude 0 of 10 (was 10 of 10); every 5 km run, on the flown aircraft and on the scripted path |
 | Full test suite in under 20 minutes | **missed**: 21 minutes with parallel shards (from 39 minutes) |
 | Real-hardware validation (HITL, bench, flight) | **not started**: needs hardware |
@@ -146,7 +153,7 @@ Afterwards 17 of 18 planned stops landed within 15 % of the distance actually fl
 
 ## 5. Engineering practice
 
-- **Test suite:** 2,908 tests passing, 0 failing (unit, protocol, property-based, architecture and SITL) across about 28,000
+- **Test suite:** 2,945 tests passing; 2 timing tests fail under full parallel load and pass when run alone (unit, protocol, property-based, architecture and SITL) across about 28,000
   lines. A 3-minute inner loop covers everything except the long tests.
 - **Static checks:** `mypy --strict` over all 225 type-checked source modules, plus ruff lint and formatting.
 - **Architecture rule:** a test stops onboard code from importing the simulator, and companion logic lives in its
@@ -175,8 +182,9 @@ Afterwards 17 of 18 planned stops landed within 15 % of the distance actually fl
 - **Version 0.9.0** is released. GNSS-denied navigation stages G0–G7 are complete, with two follow-up attempts at
   the SITL legs. An improvement plan then delivered faster checks, a cleaner structure, opt-in onboard kernels at
   6.5–6.9 % of a core (median) and a harder simulation. Its filter-honesty stage is done and reported: cold start,
-  water in wind and bad map fixes all improved and all still missed their targets (section 4.3). The current stage
-  flies the 1 km GNSS-denied legs again in SITL on ArduCopter, PX4 and Gazebo.
+  water in wind and bad map fixes all improved and all still missed their targets (section 4.3). The last stage
+  flew the 1 km GNSS-denied legs again in SITL: missed on ArduCopter, PX4 and Gazebo, with one hard landing on PX4
+  recorded as a safety finding. Every stage of the plan now has its verdicts on record.
 - **Next:** hardware-in-the-loop on a flight controller, then bench tests, then supervised flight tests. The safety
   limits for each step are already written down.
 

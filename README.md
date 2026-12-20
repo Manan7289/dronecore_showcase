@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/demonstrations-42%2F42%20required%20outcomes-2ea043" alt="42 of 42 demonstration runs passed">
-  <img src="https://img.shields.io/badge/tests-2%2C908%20passing-2ea043" alt="2,908 tests passing">
+  <img src="https://img.shields.io/badge/tests-2%2C945%20passing-2ea043" alt="2,945 tests passing">
   <img src="https://img.shields.io/badge/mypy-strict-3776ab" alt="mypy strict">
   <img src="https://img.shields.io/badge/GNSS--denied-9%2F12%20conditions-2ea043" alt="GNSS-denied coverage: 9 of 12 conditions met">
   <img src="https://img.shields.io/badge/SITL-ArduCopter%204.7%20%7C%20PX4%201.16-6e7681" alt="SITL on ArduCopter and PX4">
@@ -31,7 +31,7 @@ forces in a 6-DOF physics model, and the autonomy flew on its own estimates. Ful
 |---|---|
 | **Scope** | perception, 3D planning, trajectories, flight control, state estimation, fault detection, recovery decisions, landing, GNSS-free navigation, a 6-DOF simulator and a 3D replay viewer |
 | **Size** | about 40,000 lines of typed Python in 227 modules, plus 28,000 lines of tests |
-| **Quality gates** | 2,908 tests passing (0 failed), `mypy --strict` clean, ruff clean, deterministic "golden" replays of 66 flights and 78 scenarios with zero differences on Windows and Linux, and an architecture test that stops onboard code from importing the simulator |
+| **Quality gates** | 2,945 tests passing (2 timing tests fail under full parallel load and pass when run alone), `mypy --strict` clean, ruff clean, deterministic "golden" replays of 66 flights and 78 scenarios with zero differences on Windows and Linux, and an architecture test that stops onboard code from importing the simulator |
 | **Real autopilots** | runs closed-loop over MAVLink against ArduCopter 4.7.2 SITL and PX4 1.16 SIH |
 | **Evidence** | 471 signed result records (263 model, 6 recorded dataset, 202 SITL) |
 | **Timeline** | 517 commits, November–December 2026, released in staged versions up to 0.9.0 |
@@ -86,7 +86,7 @@ uncertain its position is, so it can refuse, turn back or land before it gets lo
 | Onboard cost | **6.5–6.9 % of one laptop core** (median) with the faster image kernels, an opt-in option; the 95th percentile is above the 10 % target in 2 of 3 runs. The first measurement, 10.9 %, missed and stays on record |
 | Harder simulation (December) | with a realistic elevation-model error, the high-altitude condition falls from 10/10 to **0/10** |
 | Making the filter honest (judged on fresh seeds and maps, with that error on; opt-in options) | cold start **6/10, missed**; water in wind **9/10, missed** (10/10 without the error); worst map fix **33.0 m, missed** (limit 25 m); 5.3 km with fixes **2 of 3, missed**. With the options off, cold start and water stay 0/10 |
-| Next: SITL flights (in progress) | the 1 km GNSS-denied leg on ArduCopter, PX4 and Gazebo again, plus marker landing. Pass rules written; no flight yet |
+| SITL flights again (December) | 1 km GNSS-denied leg **missed** on ArduCopter (0 of 2), PX4 (0 of 2) and Gazebo: map fixes stopped partway along the planned route, or never came. Marker landing at the end of a GNSS-denied leg: 2 of 10 within 0.5 m, **missed**. **Safety finding:** on one PX4 trial the position estimate diverged after landing was requested and the touchdown was hard (5.03 m/s) |
 
 All results above are from simulation or SITL. Full write-up: **[GNSS_DENIED_NAVIGATION.md](GNSS_DENIED_NAVIGATION.md)**
 
